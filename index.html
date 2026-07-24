@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        titulo: ['Tangerine', 'cursive'],
+                        subtitulo: ['Bodoni Moda', 'serif'],
+                        cuerpo: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Preconectar acelera la búsqueda del servidor de fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Enlace a las fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&family=Tangerine:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <title>TaskFlow</title>
+</head>
+<body class="font-cuerpo">
+<!-- Encabezado-->
+<header class="relative bg-gradient-to-r from-pink-600 to-fuchsia-300 text-center p-8 rounded-4xl shadow-xl border border-pink-700 font-sans overflow-hidden">
+    <div class="text-center space-y-6">
+        <h1 class="font-titulo text-7xl md:text-8xl font-black text-gray-50 tracking-wide drop-shadow-lg">Gestión de Tareas</h1>
+        <div class="w-fit max-w-md mx-auto p-8 bg-white/80 backdrop-blur-md border-2 border-pink-200 shadow-lg hover:scale-105 transition-all duration-500 rounded-[50px_40px_60px_30px/40px_50px_30px_60px] flex items-center justify-center text-center">
+            <p id="frase-dia" class="font-subtitulo text-gray-800 text-2xl md:text-2xl font-medium leading-relaxed">
+                "Cada día es una nueva oportunidad para empezar de nuevo."
+            </p>
+        </div>
+        <div class="flex items-center justify-between gap-3 mb-6">
+            <div class="text-m font-semibold text-pink-950 bg-gray-50 border border-pink-950 px-3.5 rounded-xl" id="pendientes-resumen">0 pendientes</div>
+            <div class="text-m font-semibold text-pink-950 bg-gray-50 border border-pink-950 px-3.5 rounded-xl" id="reloj">00:00:00</div>
+        </div>
+    </div>
+</header>
+
+<!-- barra de accion para consumir la API y localstorage-->
+<div class="api-bar flex flex-wrap justify-center gap-4 py-6 px-4 bg-white">
+    <button class="btn-secundario flex items-center gap-2 border border-pink-700 text-pink-700 font-semibold px-4 py-2 rounded-xl hover:bg-pink-200 transition" id="btn-importar">↓ Importar actividades de ejemplo (API)</button>
+    <button class="btn-secundario flex items-center gap-2 border border-pink-700 text-pink-700 font-semibold px-4 py-2 rounded-xl hover:bg-pink-200 transition" id="btn-guardar">⇪ Guardar cambios</button>
+    <button class="btn-secundario flex items-center gap-2 border border-pink-700 text-pink-700 font-semibold px-4 py-2 rounded-xl hover:bg-pink-200 transition" id="btn-sincronizar">🔄 Sincronizar con API</button>
+</div>
+
+<!-- formulario HTML que dispara el evento "submit" -->
+<form id="form-tarea" class="flex flex-wrap items-center justify-center gap-3 px-4 pb-6 bg-white">
+    <input type="text" id="input-descripcion" placeholder="Añadir una nueva tarea..." required maxlength="200"
+           class="flex-1 min-w-[200px] border border-pink-300 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400">
+    <input type="date" id="input-fecha-limite" title="Fecha límite"
+           class="border border-pink-300 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400">
+    <button type="submit" class="btn-primary bg-pink-600 text-white font-semibold px-5 py-2 rounded-xl hover:scale-105 hover:bg-pink-700 transition" id="btn-agregar">Crear nueva tarea</button>
+</form>
+
+<!-- evento "keyup" para filtrar en vivo mientras se escribe -->
+<div class="toolbar flex flex-col items-stretch justify-center gap-4 px-4 pt-6 pb-6 bg-white border-t border-pink-100">
+    <input type="text" id="buscador" placeholder="Buscar tarea..."
+           class="w-full border border-pink-300 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400">
+    <div class="filtros flex flex-wrap justify-center gap-2">
+        <button class="chip activo px-4 py-1.5 rounded-full border border-pink-600 bg-pink-600 text-white font-medium transition" data-filtro="todas">Todas</button>
+        <button class="chip px-4 py-1.5 rounded-full border border-pink-700 text-pink-700 font-medium hover:bg-pink-200 transition" data-filtro="pendiente">Pendientes</button>
+        <button class="chip px-4 py-1.5 rounded-full border border-pink-700 text-pink-700 font-medium hover:bg-pink-200 transition" data-filtro="completada">Completadas</button>
+    </div>
+</div>
+
+<ul id="lista-tareas" class="px-4 space-y-3 pb-6"></ul>
+
+<div class="barra-inferior flex items-center justify-between px-6 py-4 bg-pink-50 border-t border-pink-200 text-sm text-pink-800">
+    <span id="contador-total">0 tareas en total</span>
+    <span class="mono font-mono" id="ultima-sync">sin tareas guardadas</span>
+</div>
+
+<div id="toast-container" class="fixed bottom-4 right-4 space-y-2 z-50"></div>
+<script src="script.js"></script>
+</body>
+</html>

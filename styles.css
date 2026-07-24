@@ -1,0 +1,150 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.tarea {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: white;
+    border: 1px solid #fbcfe8;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    animation: aparecer 0.3s ease-out;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.tarea.resaltada {
+    background-color: #fdf2f8;
+    transform: translateX(2px);
+}
+
+.tarea.completada .texto-tarea {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.texto-tarea {
+    flex: 1;
+}
+
+/* Input que reemplaza al texto de la tarea mientras se está editando */
+.input-edicion {
+    flex: 1;
+    border: 1px solid #db2777;
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.meta-tarea {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.vencido {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.vacio {
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+    padding: 2rem 0;
+}
+
+.bolita {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 9999px;
+    border: 2px solid #db2777;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s;
+}
+
+.tarea.completada .bolita {
+    background-color: #db2777;
+}
+
+.acciones-tarea {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.acciones-tarea button {
+    color: #db2777;
+    font-size: 0.85rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.acciones-tarea button:hover {
+    color: #831843;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toast {
+    background-color: #831843;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: toast-entrada 0.3s ease-out, toast-salida 0.3s ease-in 3.1s;
+    font-size: 0.9rem;
+}
+
+@keyframes toast-entrada {
+    from { opacity: 0; transform: translateX(100%); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toast-salida {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+#lista-tareas {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+#lista-tareas::-webkit-scrollbar {
+    width: 8px;
+}
+
+#lista-tareas::-webkit-scrollbar-thumb {
+    background-color: #db2777;
+    border-radius: 9999px;
+}
+
+#lista-tareas::-webkit-scrollbar-track {
+    background-color: #fce7f3;
+}
+
+input::placeholder {
+    font-style: italic;
+    color: #9ca3af;
+}
+
+input:focus, button:focus {
+    outline: 2px solid #db2777;
+    outline-offset: 2px;
+}
